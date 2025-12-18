@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.weather-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.weather-app #bgImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.weather-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 4vh 4vw;
+  color: #fff;
+}
+
+.weather-information {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 55%;
+  padding: 2vh;
+}
+
+.weather-information h1.temp {
+  font-size: 7vh;
+  font-weight: bold;
+}
+
+.weather-information h1.city {
+  font-size: 6vh;
+  font-weight: bold;
+}
+
+.weather-information h4.time {
+  font-size: 3vh;
+  font-weight: normal;
+}
+
+.weather-suggestions {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3vh 2vw;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+}
+
+.input {
+  height: 6vh;
+  border-radius: 10px;
+  padding: 0 15px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 2.2vh;
+  margin-bottom: 1vh;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search {
+  height: 6vh;
+  width: 6vh;
+  border-radius: 10px;
+  background-color: #4c9ef1;
+  border: none;
+  margin-left: 1vh;
+  color: white;
+  font-size: 2.5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-suggestions ul {
+  list-style: none;
+  margin-top: 2vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.weather-suggestions li.city,
+.weather-suggestions a.location {
+  cursor: pointer;
+  font-size: 2.3vh;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.weather-suggestions li.city:hover,
+.weather-suggestions a.location:hover {
+  transform: scale(1.05);
+  color: #cbe4ff;
+}
+
+.weather-de {
+  text-align: center;
+  font-size: 3vh;
+  margin-top: 4vh;
+  border-top: 1px solid #fff;
+  padding-top: 2vh;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  font-size: 2.3vh;
+}
+
+.weather-details .row {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .weather-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5vh 4vw;
+  }
+
+  .weather-information,
+  .weather-suggestions {
+    width: 100%;
+  }
+
+  .weather-information {
+    align-items: center;
+    text-align: center;
+  }
+
+  .weather-suggestions {
+    margin-top: 4vh;
+  }
+}
